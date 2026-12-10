@@ -28,10 +28,7 @@
     "deniedDomains": []
   },
   "filesystem": {
-    "denyRead": [
-      "/Users",
-      "/home"
-    ],
+    "denyRead": ["/Users", "/home"],
     "allowRead": [
       ".",
       "~/AGENTS.md",
@@ -64,11 +61,6 @@
       "~/.ghcup",
       "~/.npm"
     ],
-    "denyWrite": [
-      ".env",
-      ".env.*",
-      "*.pem",
-      "*.key"
-    ]
+    "denyWrite": [".env", ".env.*", "*.pem", "*.key"]
   }
 }

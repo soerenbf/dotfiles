@@ -1,3 +1,7 @@
+vim.opt.completeopt = { 'menuone', 'noinsert', 'fuzzy', 'popup' }
+
+vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get, { desc = 'LSP completion' })
+
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('native-lsp-completion', { clear = true }),
   callback = function(event)

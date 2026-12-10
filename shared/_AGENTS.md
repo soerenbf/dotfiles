@@ -5,17 +5,29 @@
 - Parse, don't validate.
 - Keep it simple.
 - Prefer "write everything twice" over premature DRY; introduce abstractions when they are clearly necessary.
-- Add docstrings to everything public.
-- For public functions, document arguments, error cases (if any), and minimal code example(s) that show how to use them.
-- Use inline comments sparingly to explain non-obvious algorithms or tricky implementation details.
 - Keep token usage minimal by default: prefer targeted searches and project-appropriate tools before reading large files or running broader commands; when possible, filter command output first (for example by piping into `rg`) to inspect only the relevant results.
 - Adhere to best practices.
 - Prioritize maintainability, performance, and security.
 
+### Documentation
+- Document public APIs with concise descriptions of observable behavior and constraints. A single sentence is enough for straightforward APIs.
+- Explain arguments and return values only where names and types leave meaningful uncertainty. Don't repeat the signature.
+- Document actual failure conditions for fallible functions. Omit error sections for infallible functions.
+- Include examples only when they teach non-obvious usage, such as constructing valid input, required setup, or operation ordering. Omit examples of straightforward calls.
+- Use inline comments sparingly to explain non-obvious reasons, constraints, or invariants. Don't narrate code or describe implementation details without a clear benefit to the reader.
+- Use plain, direct language. Update or remove misleading comments when changing code.
+
+### Terminal
+- Use Fish shell syntax for terminal command snippets. When writing documentation, _always_ write `sh`
+
 ### Git
-- Only perform read-only Git commands.
-- Never run write operations such as `commit`, `push`, `pull`, `merge`, `rebase`, `cherry-pick`, `stash`, `tag`, `reset`, `checkout -b`, or anything else that changes Git state.
-- If a Git write action is needed, stop and ask the user to do it.
+- Git operations are read-only by default.
+- Local write operations are permitted when the user explicitly requests them or approves a workflow plan authorizing them. Authorization is limited to the approved scope; a skill cannot grant itself permission.
+- Invoking implementation of an identified workflow plan counts as approval of that plan, including its stated local Git operations and subagent delegation. Creating planning artifacts alone does not authorize implementation.
+- Creating local branches and commits may proceed autonomously within the approved scope.
+- Rewriting history or restructuring branches requires approval of the specific proposed actions. Never implicitly rewrite pre-existing user history.
+- Remote mutations are prohibited by default. Exception: after the user approves the actual PR titles, descriptions, reviewer-guidance comments, and repository/head/base targets, obtain separate explicit approval to publish. That approval may authorize pushing the identified branches without force, creating draft PRs, and applying the agreed PR title/description/comment changes through `gh`. Approval of wording, invoking a delivery skill, or a saved approval note alone does not authorize publication. Reconfirm if the content, targets, or commit tips change before publication. Never force-push, merge, mark PRs ready, submit review decisions, resolve threads, mutate issues, or make other remote changes under this exception. Other remote work remains prohibited.
+- Never discard unrelated or uncommitted user work. If authorization is missing or ambiguous, ask before changing Git state.
 
 ### Rust
 - Use `cargo` as the standard interface.
