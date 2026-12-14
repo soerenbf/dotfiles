@@ -5,21 +5,30 @@
     "npm:pi-web-access",
     "git:github.com/DietrichGebert/ponytail",
     "npm:@tintinweb/pi-subagents",
-    "npm:pi-caveman"
+    "npm:pi-caveman",
+    "npm:@juicesharp/rpiv-ask-user-question"
   ],
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultModel": "gpt-6.2-sol",
   "theme": "dark",
   "enabledModels": [
-    "openai-codex/gpt-6-astra",
     "openai-codex/gpt-6-luna",
-    "openai-codex/gpt-6.1-sol"
+    "openai-codex/gpt-6.1-terra",
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.2-astra"
   ],
   "defaultThinkingLevel": "low",
   "enableInstallTelemetry": false,
   "quietStartup": true,
   "collapseChangelog": true,
   "tuiMode": "fullscreen",
-  "outputPad": 1
+  "outputPad": 1,
+  "extensions": [
+    "+builtin:mcp"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
+  }
 }

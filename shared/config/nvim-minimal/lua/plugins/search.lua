@@ -15,7 +15,7 @@ local maps = {
   { '<leader>.', picker.resume, 'Search resume' },
   { '<leader>:', picker.command_history, 'Command history' },
   { '<leader>/', function() picker.lines { layout = 'ivy_split' } end, 'Search buffer' },
-  { '<leader>sn', picker.notifications, 'Notification history' },
+  { '<leader>sn', '<cmd>Noice history<cr>', 'Notification history' },
   { '<leader>sk', picker.keymaps, 'Search keymaps' },
   { '<leader>sh', function() picker.help { layout = 'ivy_split' } end, 'Search help' },
   { '<leader>s/', function() picker.grep { layout = 'ivy_split' } end, 'Grep files' },
