@@ -33,6 +33,10 @@ alias lg="lazygit"
 
 alias rustfmt="cargo +nightly-2023-04-01 fmt"
 
+if test -f "$__fish_config_dir/config.local.fish"
+    source "$__fish_config_dir/config.local.fish"
+end
+
 starship init fish | source
 pyenv init - fish | source
 
